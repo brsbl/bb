@@ -24,6 +24,7 @@ import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { PERSONAL_PROJECT_ID } from "@bb/domain";
 import { TooltipProvider } from "@bb/shared-ui/tooltip";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createBbDesktopApi } from "@/test/bb-desktop-test-utils";
 import { createQueryClientTestHarness } from "@/test/queryClientTestHarness";
 import {
   DIM_INACTIVE_SPLITS_STORAGE_KEY,
@@ -1679,6 +1680,26 @@ describe("SplitThreadArea", () => {
     }
     expect(resizedRoot.sizes[0]).toBeCloseTo(0.7, 5);
     expect(resizedRoot.sizes[1]).toBeCloseTo(0.3, 5);
+  });
+
+  it("hides the workspace toggle when the open panel owns the macOS corner", async () => {
+    window.bbDesktop = createBbDesktopApi({
+      lastCheckedAt: null,
+      latestVersion: null,
+      pendingVersion: null,
+      platform: "macos",
+      updateAvailable: false,
+      updateDownloaded: false,
+      version: "test",
+    });
+    renderSplitArea({
+      path: threadPath("thr-a"),
+      layout: twoPaneLayout("pane-1"),
+    });
+
+    await screen.findByTestId("hosted-panel-thr-a");
+    const toggle = screen.getByTestId("split-workspace-panel-toggle");
+    expect(toggle.classList).toContain("hidden");
   });
 
   it("hosts one panel whose visibility survives focus changes between panes", async () => {

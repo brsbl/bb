@@ -221,7 +221,6 @@ export function SplitWorkspaceSecondaryPanelHost({
           data-testid="split-workspace-panel-toggle"
           className={cn(
             "absolute right-4 top-2.5 z-40",
-            !showsCornerToggle && "hidden",
             MACOS_APP_REGION_NO_DRAG_CLASS,
             usesDesktopChrome && MACOS_CHROME_CONTROL_AXIS_CLASS,
             usesDesktopChrome && [
@@ -229,6 +228,7 @@ export function SplitWorkspaceSecondaryPanelHost({
               MACOS_TITLE_BAR_CONTROL_SIZE_CLASS,
             ],
             isSidebarFramed && MACOS_TITLE_BAR_PINNED_TOGGLE_CLASS,
+            !showsCornerToggle && "hidden",
           )}
         >
           <AppCommandShortcutHint
